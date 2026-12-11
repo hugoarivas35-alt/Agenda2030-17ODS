@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 ODS · Agenda 2030</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef3f1; --ink:#10222e; --muted:#4b6070; --line:#cfdbd7;
+  --c:#19486a; --on:#fff;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.15rem;line-height:1.6}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;
+  padding:3rem clamp(1.2rem,5vw,5rem);max-width:1500px;margin:auto}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,5.6vw,5.2rem);line-height:.98;letter-spacing:-.035em}
+.lead{margin:1.2rem 0 1.8rem;max-width:34rem;color:var(--muted)}
+.card{background:var(--c);color:var(--on);border-radius:1.6rem 1.6rem 1.6rem .3rem;padding:1.6rem 1.8rem 1.4rem;
+  transition:background .6s,color .6s;min-height:15.5rem;display:flex;flex-direction:column}
+.card .n{font-family:var(--display);font-weight:800;font-size:4.6rem;line-height:.8;letter-spacing:-.05em}
+.card h2{font-family:var(--display);font-weight:800;font-size:1.65rem;line-height:1.1;margin:.6rem 0 .4rem}
+.card p{font-size:1.08rem;line-height:1.45}
+.card .gesto{margin-top:.7rem;padding-top:.7rem;border-top:1.5px solid currentColor;font-style:italic}
+.card .txt{animation:swap .5s ease both}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+.nav{display:flex;gap:.6rem;margin-top:auto;padding-top:1rem}
+.nav button{font:600 .95rem var(--display);background:transparent;color:inherit;border:1.5px solid currentColor;
+  border-radius:99px;padding:.35rem 1rem;cursor:pointer;transition:transform .2s}
+.nav button:hover{transform:scale(1.06)}
+.ps{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.ps button{font:500 1rem var(--display);background:#fff;color:var(--ink);border:1.5px solid var(--line);
+  border-radius:99px;padding:.35rem 1rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ps button:hover,.ps button:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ps small{width:100%;color:var(--muted);font-size:.95rem}
+
+/* ---------- RUEDA ---------- */
+.wheel{width:100%;max-width:640px;margin:auto;display:block;overflow:visible}
+.seg{cursor:pointer;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .35s}
+.seg path{transform-origin:300px 300px;animation:grow .9s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*70ms)}
+.seg text{font:800 26px var(--display);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+@keyframes grow{from{opacity:0;transform:scale(.35) rotate(-40deg)}}
+.wheel.filtering .seg:not(.on){opacity:.15}
+.core{fill:var(--paper);stroke:var(--line);stroke-width:2}
+.core-n{font:800 92px var(--display);text-anchor:middle;letter-spacing:-4px;transition:fill .6s}
+.core-t{font:500 20px var(--body);text-anchor:middle;fill:var(--muted);font-style:italic}
+.globe{fill:none;stroke:var(--line);stroke-width:2}
+.pulse{fill:none;stroke:var(--c);stroke-width:2;transform-origin:300px 300px;animation:pulse 3s ease-out infinite;transition:stroke .6s}
+@keyframes pulse{from{transform:scale(.7);opacity:.7}to{transform:scale(1.02);opacity:0}}
+
+/* ---------- SECCIONES ---------- */
+section.s{padding:6rem clamp(1.2rem,5vw,5rem);max-width:1500px;margin:auto}
+h2.t{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.03em;max-width:18ch}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;margin-top:2.5rem}
+.intro p+p{margin-top:1rem}
+.stats{display:grid;gap:1.4rem}
+.stat{display:flex;align-items:baseline;gap:1.2rem;border-bottom:1.5px solid var(--line);padding-bottom:1rem}
+.stat b{font-family:var(--display);font-size:clamp(3rem,6vw,5rem);line-height:.9;letter-spacing:-.04em;min-width:3.2ch}
+.stat:nth-child(1) b{color:#e5243b}.stat:nth-child(2) b{color:#00689d}.stat:nth-child(3) b{color:#3f7e44}
+
+.time{background:var(--ink);color:#fff;border-radius:2rem;padding:clamp(1.5rem,4vw,4rem);margin:0 clamp(.6rem,3vw,3rem)}
+.time .t{max-width:22ch}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(4rem,12vw,10rem);line-height:.9;letter-spacing:-.05em;margin:2rem 0 .3rem}
+.bar{height:14px;border-radius:99px;background:#ffffff22;overflow:hidden;margin:2rem 0 1rem;display:flex}
+.fill{height:100%;width:0;transition:width 2.2s cubic-bezier(.2,.8,.2,1);display:flex}
+.fill i{flex:1}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.mark{border-top:2px solid #ffffff55;padding-top:.8rem;font-size:1rem;line-height:1.4;color:#d4e0e6}
+.mark b{display:block;font:800 1.8rem var(--display);color:#fff}
+.cierre{text-align:center;padding:6rem 1.2rem 4rem}
+.cierre p{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.05;letter-spacing:-.03em;max-width:20ch;margin:auto}
+footer{text-align:center;padding:0 1rem 3rem;color:var(--muted);font-size:.95rem}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .wheel{order:-1;max-width:460px}
+  .intro{grid-template-columns:1fr;gap:2rem}
+  .marks{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <h1>17 formas de cuidar el mismo planeta</h1>
+    <p class="lead">En 2015, 193 países firmaron un plan común: la Agenda 2030. Estos son sus 17 Objetivos de Desarrollo Sostenible. Pulsa la rueda y descúbrelos uno a uno.</p>
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="ps" id="ps">
+      <small>Las 5 P de la Agenda. Pasa el cursor y mira qué objetivos agrupa cada una:</small>
+    </div>
+  </div>
+
+  <svg class="wheel" id="wheel" viewBox="0 0 600 600" role="group" aria-label="Rueda con los 17 Objetivos de Desarrollo Sostenible">
+    <circle class="pulse" cx="300" cy="300" r="165" id="pulse"/>
+    <g id="segs"></g>
+    <circle class="core" cx="300" cy="300" r="150"/>
+    <g class="globe">
+      <ellipse cx="300" cy="300" rx="60" ry="132"/><ellipse cx="300" cy="300" rx="120" ry="132"/>
+      <line x1="300" y1="168" x2="300" y2="432"/><line x1="168" y1="300" x2="432" y2="300"/>
+    </g>
+    <text class="core-n" id="coreN" x="300" y="312">2030</text>
+    <text class="core-t" x="300" y="372">objetivo nº</text>
+  </svg>
+</header>
+
+<section class="s" id="agenda">
+  <h2 class="t rv">Un plan para que nadie se quede atrás</h2>
+  <div class="intro">
+    <div class="rv">
+      <p>La <strong>Agenda 2030</strong> es el acuerdo que aprobó la Asamblea General de las Naciones Unidas el 25 de septiembre de 2015. Es una hoja de ruta para acabar con la pobreza, proteger el planeta y asegurar que todas las personas vivan en paz y con prosperidad.</p>
+      <p>Los 17 ODS son su corazón. Son <em>integrados</em>: no se puede cuidar el clima sin pensar en la energía, ni mejorar la educación sin combatir la pobreza. Por eso funcionan como una rueda y no como una lista.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b data-to="193">0</b><span>países de la ONU se comprometieron a cumplirla</span></div>
+      <div class="stat"><b data-to="17">0</b><span>Objetivos de Desarrollo Sostenible</span></div>
+      <div class="stat"><b data-to="169">0</b><span>metas concretas para medir el avance</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:2rem">
+  <div class="time rv">
+    <h2 class="t">El reloj de la Agenda no se detiene</h2>
+    <div class="big" id="days">0</div>
+    <p>días hasta el 31 de diciembre de 2030, la fecha límite.</p>
+    <div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <p id="pct"></p>
+    <div class="marks">
+      <div class="mark"><b>2015</b>Se aprueba la Agenda 2030 con los 17 ODS.</div>
+      <div class="mark"><b>2019</b>Arranca la Década de Acción para acelerar los cambios.</div>
+      <div class="mark"><b>2023</b>Cumbre de los ODS: se revisa la mitad del camino.</div>
+      <div class="mark"><b>2030</b>Fecha límite para cumplir los objetivos.</div>
+    </div>
+  </div>
+</section>
+
+<div class="cierre rv">
+  <p>El futuro no se espera. Se construye cada día, empezando por ti.</p>
+</div>
+<footer>Fuente: Naciones Unidas · Trabajo de Sostenibilidad</footer>
+
+<script>
+/* [color, nombre, descripción, pequeño gesto] */
+const ODS=[
+["#E5243B","Fin de la pobreza","Acabar con la pobreza en todas sus formas y en todo el mundo.","Dona la ropa o el material escolar que ya no uses."],
+["#DDA63A","Hambre cero","Poner fin al hambre y lograr una alimentación segura y nutritiva.","Compra solo lo que vayas a comer y no tires comida."],
+["#4C9F38","Salud y bienestar","Garantizar una vida sana y el bienestar a todas las edades.","Duerme bien, muévete y cuida también tu salud mental."],
+["#C5192D","Educación de calidad","Que todas las personas accedan a una educación inclusiva y de calidad.","Comparte lo que sabes: explícale algo a un compañero."],
+["#FF3A21","Igualdad de género","Lograr la igualdad entre mujeres y hombres y empoderar a niñas y mujeres.","Reparte las tareas de casa sin roles de género."],
+["#26BDE2","Agua limpia y saneamiento","Garantizar agua limpia y saneamiento para todas las personas.","Cierra el grifo mientras te cepillas los dientes."],
+["#FCC30B","Energía asequible y no contaminante","Energía segura, renovable y al alcance de todos.","Apaga las luces y desenchufa lo que no uses."],
+["#A21942","Trabajo decente y crecimiento económico","Crecimiento económico sostenido con empleo digno para todos.","Apoya el comercio local y el comercio justo."],
+["#FD6925","Industria, innovación e infraestructura","Infraestructuras resistentes, industria sostenible e innovación.","Repara tus aparatos antes de cambiarlos por otros nuevos."],
+["#DD1367","Reducción de las desigualdades","Reducir la desigualdad dentro de los países y entre ellos.","Incluye a quien se queda solo en el recreo."],
+["#FD9D24","Ciudades y comunidades sostenibles","Ciudades y asentamientos seguros, inclusivos y sostenibles.","Ve andando, en bici o en transporte público."],
+["#BF8B2E","Producción y consumo responsables","Producir y consumir usando menos recursos y generando menos residuos.","Separa los residuos y reutiliza antes de reciclar."],
+["#3F7E44","Acción por el clima","Adoptar medidas urgentes contra el cambio climático y sus efectos.","Cuida un árbol y reduce tu huella de carbono."],
+["#0A97D9","Vida submarina","Conservar los océanos, los mares y sus recursos marinos.","Evita los plásticos de un solo uso: acaban en el mar."],
+["#56C02B","Vida de ecosistemas terrestres","Proteger los bosques, frenar la desertificación y la pérdida de biodiversidad.","Respeta los espacios naturales y no dejes rastro."],
+["#00689D","Paz, justicia e instituciones sólidas","Sociedades pacíficas, justicia para todos e instituciones que rindan cuentas.","Resuelve los conflictos hablando y respeta las normas comunes."],
+["#19486A","Alianzas para lograr los objetivos","Unir a gobiernos, empresas y ciudadanía para cumplir la Agenda.","Monta un proyecto con tu clase: juntos se llega más lejos."]
+];
+const PS=[["Personas",[1,2,3,4,5]],["Planeta",[6,12,13,14,15]],["Prosperidad",[7,8,9,10,11]],["Paz",[16]],["Alianzas",[17]]];
+
+const NS="http://www.w3.org/2000/svg", R1=172, R2=290, N=17, STEP=360/N, GAP=1.6;
+const pol=(r,a)=>[300+r*Math.cos(a*Math.PI/180),300+r*Math.sin(a*Math.PI/180)];
+const lum=h=>{const [r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+const textOn=h=>lum(h)>.34?"#10222e":"#fff";
+
+const segs=document.getElementById("segs"), wheel=document.getElementById("wheel"), root=document.documentElement;
+const els=ODS.map(([c],i)=>{
+  const a0=-90+i*STEP+GAP/2, a1=a0+STEP-GAP, mid=(a0+a1)/2;
+  const [x1,y1]=pol(R2,a0),[x2,y2]=pol(R2,a1),[x3,y3]=pol(R1,a1),[x4,y4]=pol(R1,a0);
+  const g=document.createElementNS(NS,"g");
+  g.setAttribute("class","seg");g.setAttribute("tabindex","0");g.setAttribute("role","button");
+  g.setAttribute("aria-label","ODS "+(i+1)+": "+ODS[i][1]);
+  g.style.setProperty("--i",i);
+  const p=document.createElementNS(NS,"path");
+  p.setAttribute("d",`M${x1} ${y1}A${R2} ${R2} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${R1} ${R1} 0 0 0 ${x4} ${y4}Z`);
+  p.setAttribute("fill",c);
+  const [tx,ty]=pol((R1+R2)/2,mid);
+  const t=document.createElementNS(NS,"text");
+  t.setAttribute("x",tx);t.setAttribute("y",ty);t.setAttribute("fill",textOn(c));t.textContent=i+1;
+  g.append(p,t);segs.append(g);
+  g.dataset.dx=Math.cos(mid*Math.PI/180)*16;g.dataset.dy=Math.sin(mid*Math.PI/180)*16;
+  g.addEventListener("click",()=>{stop();select(i)});
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();stop();select(i)}});
+  return g;
+});
+
+const card=document.getElementById("card"), coreN=document.getElementById("coreN"), pulse=document.getElementById("pulse");
+let cur=-1;
+function select(i){
+  i=(i+N)%N; cur=i;
+  const [c,name,desc,gesto]=ODS[i], on=textOn(c);
+  els.forEach((g,k)=>{g.style.transform=k===i?`translate(${g.dataset.dx}px,${g.dataset.dy}px)`:"";});
+  root.style.setProperty("--c",c);root.style.setProperty("--on",on);
+  coreN.textContent=i+1;coreN.style.fill=c;
+  card.innerHTML=`<div class="txt"><div class="n">${i+1}</div><h2>${name}</h2><p>${desc}</p><p class="gesto">Tu gesto: ${gesto}</p></div>
+  <div class="nav"><button id="prev" aria-label="Objetivo anterior">Anterior</button><button id="next" aria-label="Objetivo siguiente">Siguiente</button></div>`;
+  card.querySelector("#prev").onclick=()=>{stop();select(cur-1)};
+  card.querySelector("#next").onclick=()=>{stop();select(cur+1)};
+}
+let timer=setInterval(()=>select(cur+1),4200);
+const stop=()=>clearInterval(timer);
+wheel.addEventListener("mouseenter",stop);
+
+/* Las 5 P */
+const ps=document.getElementById("ps");
+PS.forEach(([n,ids])=>{
+  const b=document.createElement("button");b.textContent=n;
+  const show=()=>{stop();wheel.classList.add("filtering");els.forEach((g,k)=>g.classList.toggle("on",ids.includes(k+1)))};
+  const hide=()=>{wheel.classList.remove("filtering");els.forEach(g=>g.classList.remove("on"))};
+  b.onmouseenter=b.onfocus=show;b.onmouseleave=b.onblur=hide;
+  b.onclick=()=>{select(ids[0]-1)};
+  ps.append(b);
+});
+
+/* Reloj 2030 */
+const end=new Date(2030,11,31), start=new Date(2015,8,25), now=new Date();
+const daysLeft=Math.max(0,Math.ceil((end-now)/864e5)), pct=Math.min(100,(now-start)/(end-start)*100);
+document.getElementById("fill").innerHTML=ODS.map(o=>`<i style="background:${o[0]}"></i>`).join("");
+document.getElementById("pct").textContent=`Ya hemos recorrido el ${pct.toFixed(0)} % del camino desde que se firmó la Agenda.`;
+
+function count(el,to,fmt=v=>v){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=fmt(to);return}
+  const t0=performance.now(),d=1800;
+  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=fmt(Math.round(to*e));if(k<1)requestAnimationFrame(f)})(t0);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target;io.unobserve(el);el.classList.add("in");
+  el.querySelectorAll("[data-to]").forEach(n=>count(n,+n.dataset.to));
+  if(el.querySelector("#days")){count(document.getElementById("days"),daysLeft,v=>v.toLocaleString("es-ES"));
+    setTimeout(()=>document.getElementById("fill").style.width=pct+"%",150)}
+}),{threshold:.3});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+select(0);
+</script>
+</body>
+</html>
